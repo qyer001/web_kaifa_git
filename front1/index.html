@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 Web 练习页 · AI 对话</title>
+  <link rel="stylesheet" href="/front1/style.css?v=6" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- 顶部：标题 + 主题切换 -->
+    <header>
+      <div class="logo"><span class="dot"></span> Web 练习页</div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <!-- 主区域：左列表 / 右对话 -->
+    <main class="workspace">
+
+      <!-- ===== 左侧：会话列表 ===== -->
+      <aside class="panel sidebar">
+        <div class="panel-head">
+          <h2>会话列表</h2>
+          <span class="count" id="itemCount">0</span>
+        </div>
+
+        <!-- 列表初始为空：页面加载后由 GET 接口填充（接口不变） -->
+        <ul id="itemList" class="item-list"></ul>
+
+        <div class="sidebar-foot">
+          <div class="selected-line">当前：<strong id="selectedName">无</strong></div>
+          <div class="add-row">
+            <input id="newItemInput" type="text" placeholder="输入新会话名称" maxlength="40" />
+            <button id="addBtn" class="btn btn-primary" type="button">新增</button>
+          </div>
+          <p id="requestInfo" class="request-info">正在获取列表：GET <code>/api/items</code> …</p>
+          <div class="mini-tools">
+            <button id="hiBtn" class="btn btn-ghost btn-sm" type="button">打个招呼</button>
+            <button id="likeBtn" class="btn btn-ghost btn-sm" type="button">点赞 <span id="likeCount">0</span></button>
+          </div>
+          <p id="msg" class="msg">点左侧会话查看对话 →</p>
+        </div>
+      </aside>
+
+      <!-- ===== 右侧：AI 对话 ===== -->
+      <section class="panel chat-panel">
+        <div class="chat-head">
+          <h2 id="chatTitle">未选择会话</h2>
+          <span id="chatSub" class="chat-sub">从左侧选择一个会话</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <p class="chat-empty">从左侧选择一个会话，即可查看其中存储的 AI 对话</p>
+        </div>
+
+        <form class="chat-input-row" id="chatForm">
+          <input id="chatInput" type="text" placeholder="输入消息…" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">发送</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- 底部：实时时钟 -->
+    <footer>
+      <span id="clock">--:--:--</span>
+      <span>练习页 · v6</span>
+    </footer>
+
+  </div>
+  <!-- ?v=6 缓存破坏参数：改动脚本/样式后强制浏览器重新下载 -->
+  <script src="/front1/script.js?v=6"></script>
+</body>
+</html>
